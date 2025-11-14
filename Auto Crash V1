@@ -1,0 +1,177 @@
+-- Colocar este LocalScript em StarterPlayerScripts ou PlayerGui
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- URL que será copiado
+local KEY_URL = "https://www.roblox.com/pt/game-pass/1583990896"
+
+-- Cria ScreenGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "ScriptByMenortopGui"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = playerGui
+
+-- Container principal
+local mainFrame = Instance.new("Frame")
+mainFrame.Name = "MainFrame"
+mainFrame.Size = UDim2.new(0, 520, 0, 420)
+mainFrame.Position = UDim2.new(0.5, -260, 0.5, -210)
+mainFrame.BackgroundColor3 = Color3.fromRGB(20, 25, 30)
+mainFrame.BorderSizePixel = 0
+mainFrame.Parent = screenGui
+
+local mainCorner = Instance.new("UICorner", mainFrame)
+mainCorner.CornerRadius = UDim.new(0, 22)
+
+-- Título
+local title = Instance.new("TextLabel")
+title.Name = "Title"
+title.Size = UDim2.new(1, -40, 0, 70)
+title.Position = UDim2.new(0, 20, 0, 12)
+title.BackgroundTransparency = 1
+title.Text = "Script By Menortop"
+title.Font = Enum.Font.GothamBold
+title.TextSize = 34
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.TextStrokeTransparency = 0.8
+title.Parent = mainFrame
+
+-- Subtítulo
+local subtitle = Instance.new("TextLabel")
+subtitle.Name = "Subtitle"
+subtitle.Size = UDim2.new(1, -40, 0, 30)
+subtitle.Position = UDim2.new(0, 20, 0, 70)
+subtitle.BackgroundTransparency = 1
+subtitle.Text = "Sistema de Verificação"
+subtitle.Font = Enum.Font.Gotham
+subtitle.TextSize = 18
+subtitle.TextColor3 = Color3.fromRGB(180, 190, 200)
+subtitle.Parent = mainFrame
+
+-- Aviso amarelo (texto atualizado conforme solicitado)
+local warnFrame = Instance.new("Frame")
+warnFrame.Name = "WarnFrame"
+warnFrame.Size = UDim2.new(1, -60, 0, 70)
+warnFrame.Position = UDim2.new(0, 30, 0, 110)
+warnFrame.BackgroundColor3 = Color3.fromRGB(255, 206, 76)
+warnFrame.Parent = mainFrame
+Instance.new("UICorner", warnFrame).CornerRadius = UDim.new(0, 12)
+
+local warnLabel = Instance.new("TextLabel")
+warnLabel.Size = UDim2.new(1, -20, 1, -10)
+warnLabel.Position = UDim2.new(0, 10, 0, 5)
+warnLabel.BackgroundTransparency = 1
+warnLabel.Text = "! A Key é paga: 150 Robux compre para ter acesso"
+warnLabel.TextWrapped = true
+warnLabel.TextScaled = false
+warnLabel.Font = Enum.Font.GothamBold
+warnLabel.TextSize = 18
+warnLabel.TextColor3 = Color3.fromRGB(30, 30, 30)
+warnLabel.Parent = warnFrame
+
+-- Input box (onde o usuário pode colar a key)
+local inputBox = Instance.new("TextBox")
+inputBox.Name = "KeyInput"
+inputBox.Size = UDim2.new(1, -60, 0, 56)
+inputBox.Position = UDim2.new(0, 30, 0, 200)
+inputBox.BackgroundColor3 = Color3.fromRGB(40, 44, 50)
+inputBox.TextColor3 = Color3.fromRGB(200, 200, 200)
+inputBox.PlaceholderText = "Coloque a Key aqui..."
+inputBox.Text = ""
+inputBox.Font = Enum.Font.Gotham
+inputBox.TextSize = 18
+inputBox.ClearTextOnFocus = false
+inputBox.Parent = mainFrame
+Instance.new("UICorner", inputBox).CornerRadius = UDim.new(0, 12)
+
+-- Função utilitária para mostrar mensagem temporária
+local function showToast(text, duration)
+    duration = duration or 2.5
+    local toast = Instance.new("TextLabel")
+    toast.Size = UDim2.new(0, 360, 0, 38)
+    toast.Position = UDim2.new(0.5, -180, 0, mainFrame.AbsolutePosition.Y + mainFrame.AbsoluteSize.Y + 10)
+    toast.AnchorPoint = Vector2.new(0, 0)
+    toast.BackgroundColor3 = Color3.fromRGB(35, 40, 45)
+    toast.TextColor3 = Color3.fromRGB(255, 255, 255)
+    toast.Text = text
+    toast.Font = Enum.Font.Gotham
+    toast.TextSize = 16
+    toast.Parent = screenGui
+    Instance.new("UICorner", toast).CornerRadius = UDim.new(0, 10)
+
+    toast.Position = UDim2.new(0.5, -180, 0, mainFrame.Position.Y.Offset + mainFrame.Size.Y.Offset + 12)
+    toast.BackgroundTransparency = 1
+    local tween = TweenService:Create(toast, TweenInfo.new(0.22), {BackgroundTransparency = 0})
+    tween:Play()
+
+    delay(duration, function()
+        local tweenOut = TweenService:Create(toast, TweenInfo.new(0.22), {BackgroundTransparency = 1})
+        tweenOut:Play()
+        tweenOut.Completed:Wait()
+        toast:Destroy()
+    end)
+end
+
+-- Botões
+local buttonGet = Instance.new("TextButton")
+buttonGet.Name = "GetKey"
+buttonGet.Size = UDim2.new(1, -60, 0, 60)
+buttonGet.Position = UDim2.new(0, 30, 0, 270)
+buttonGet.BackgroundColor3 = Color3.fromRGB(86, 150, 243) -- azul
+buttonGet.TextColor3 = Color3.fromRGB(255, 255, 255)
+buttonGet.Font = Enum.Font.GothamBold
+buttonGet.TextSize = 20
+buttonGet.Text = "🔑  Get Key"
+buttonGet.Parent = mainFrame
+Instance.new("UICorner", buttonGet).CornerRadius = UDim.new(0, 12)
+
+local buttonVerify = Instance.new("TextButton")
+buttonVerify.Name = "VerifyKey"
+buttonVerify.Size = UDim2.new(1, -60, 0, 60)
+buttonVerify.Position = UDim2.new(0, 30, 0, 340)
+buttonVerify.BackgroundColor3 = Color3.fromRGB(77, 199, 142) -- verde
+buttonVerify.TextColor3 = Color3.fromRGB(255, 255, 255)
+buttonVerify.Font = Enum.Font.GothamBold
+buttonVerify.TextSize = 20
+buttonVerify.Text = "✓ Verificar Key"
+buttonVerify.Parent = mainFrame
+Instance.new("UICorner", buttonVerify).CornerRadius = UDim.new(0, 12)
+
+-- Click do Get Key: tenta copiar para o clipboard; se falhar, coloca no campo para copiar manualmente
+buttonGet.MouseButton1Click:Connect(function()
+    -- Tenta usar setclipboard se disponível
+    local copied = false
+    if type(setclipboard) == "function" then
+        local ok, err = pcall(function() setclipboard(KEY_URL) end)
+        if ok then
+            copied = true
+            showToast("Link copiado para a área de transferência!")
+        end
+    end
+
+    if not copied then
+        -- fallback: coloca o link no campo e foca para facilitar a cópia manual
+        inputBox.Text = KEY_URL
+        inputBox:CaptureFocus()
+        showToast("Não foi possível copiar automaticamente. O link foi inserido no campo para você copiar.")
+    end
+end)
+
+-- Verificar Key (exemplo simples; substitua pela sua lógica)
+buttonVerify.MouseButton1Click:Connect(function()
+    local entered = inputBox.Text or ""
+    if entered == "" then
+        showToast("Insira a Key antes de verificar.")
+        return
+    end
+
+    -- Exemplo de verificação local (substitua com checagem no servidor)
+    if entered == "MINHA_KEY_DE_EXEMPLO" then
+        showToast("Key válida! Acesso liberado.")
+    else
+        showToast("Key inválida. Verifique e tente novamente.")
+    end
+end)
